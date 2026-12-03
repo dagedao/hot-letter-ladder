@@ -1,0 +1,90 @@
+/* Hot Letter Ladder: warm paper, dark ink, one hot red. Everything a player
+   needs to read — the rack, the hot letter, the length to beat — is big. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #f6efdd;
+  color: #26221a;
+}
+#app { max-width: 880px; margin: 0 auto; padding: 18px 22px 28px; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+h1 { font-size: 34px; margin: 6px 0 2px; letter-spacing: 1px; }
+h1 .hot { color: #c22e1f; }
+.subtitle { font-style: italic; color: #6b5d43; margin: 0 0 14px; }
+.stats { display: flex; gap: 18px; font-size: 17px; white-space: nowrap; }
+.stats b { font-size: 20px; }
+.lives { color: #c22e1f; letter-spacing: 2px; }
+
+.panel {
+  background: #fffdf4;
+  border: 2px solid #26221a;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 12px 0;
+  box-shadow: 4px 4px 0 #26221a;
+}
+.panel h2 { margin: 0 0 8px; font-size: 22px; }
+.panel p { margin: 6px 0; font-size: 16px; line-height: 1.45; }
+.rules { font-size: 16px; line-height: 1.6; padding-left: 22px; margin: 8px 0; }
+.rules li { margin: 4px 0; }
+.rules b { color: #c22e1f; }
+.kbd {
+  display: inline-block; border: 1px solid #26221a; border-bottom-width: 3px; border-radius: 5px;
+  padding: 0 7px; background: #fff; font-family: inherit; font-size: 14px;
+}
+
+.hotline { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hotbadge {
+  display: inline-flex; flex-direction: column; align-items: center;
+  background: #c22e1f; color: #fff; border-radius: 10px; padding: 6px 18px 8px;
+  box-shadow: 3px 3px 0 #26221a;
+}
+.hotbadge .label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.hotbadge .letter { font-size: 44px; line-height: 1; font-weight: bold; }
+.beatline { font-size: 19px; }
+.beatline b { font-size: 24px; }
+.prevline { font-size: 15px; color: #6b5d43; font-style: italic; }
+
+.wordline {
+  min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 40px; font-weight: bold; letter-spacing: 4px; margin: 10px 0 4px;
+}
+.wordline .empty { font-size: 18px; font-weight: normal; letter-spacing: 0; color: #a2937a; font-style: italic; }
+.wordline .hotletter { color: #c22e1f; }
+
+.rack { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+.tile {
+  width: 56px; height: 56px; font-size: 30px; font-weight: bold; font-family: inherit;
+  background: #fffdf4; color: #26221a; border: 2px solid #26221a; border-radius: 8px;
+  box-shadow: 3px 3px 0 #26221a; cursor: pointer;
+}
+.tile:hover { transform: translateY(-2px); }
+.tile.used { opacity: 0.28; box-shadow: none; cursor: default; }
+.tile.hot { background: #c22e1f; color: #fff; }
+.tile.hot.used { opacity: 0.35; }
+
+.message { min-height: 26px; text-align: center; font-size: 17px; margin: 6px 0 2px; }
+.message.good { color: #1e6b34; font-weight: bold; }
+.message.bad { color: #c22e1f; font-weight: bold; }
+.message.info { color: #6b5d43; }
+
+.controls { display: flex; gap: 10px; justify-content: center; margin: 10px 0 4px; }
+button.big {
+  font-family: inherit; font-size: 18px; font-weight: bold; padding: 10px 22px;
+  background: #26221a; color: #f6efdd; border: 2px solid #26221a; border-radius: 8px;
+  box-shadow: 3px 3px 0 #c22e1f; cursor: pointer;
+}
+button.big:hover { transform: translateY(-2px); }
+button.ghost {
+  font-family: inherit; font-size: 16px; padding: 10px 16px;
+  background: #fffdf4; color: #26221a; border: 2px solid #26221a; border-radius: 8px; cursor: pointer;
+}
+button.ghost:hover { background: #f0e6cc; }
+
+.played { font-size: 15px; color: #6b5d43; text-align: center; margin: 8px 0 0; }
+.played b { color: #26221a; }
+.end-score { font-size: 30px; text-align: center; margin: 8px 0; }
+.end-score b { color: #c22e1f; font-size: 40px; }
+.center { text-align: center; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
